@@ -15,33 +15,26 @@ function imageMode(colorMode) {
   image3.src = `img/undraw_conceptual_idea_${colorMode}.svg`;
 }
 
-// Dark mode 
-function darkMode() {
-    nav.style.backgroundColor = 'rgb(0 0 0 / 50%)';
-    toggleIcon.children[0].textContent = 'Dark Mode';
-    sunIcon.style.display = 'none';
-    moonIcon.style.display = 'inline';
-    imageMode('dark');
+function toggleDarkLightMode(isDark) {
+    nav.style.backgroundColor = isDark ?  'rgb(0 0 0 / 30%)' : 'rgb(255 255 255 / 30%)';
+    toggleIcon.children[0].textContent = isDark ? 'Light Mode' : 'Dark Mode';
+    toggleIcon.children[1].classList.replace()
+    sunIcon.style.display = isDark ? 'none': 'inline';
+    moonIcon.style.display = isDark ? 'inline' : 'none';
+    isDark ? imageMode('dark') : imageMode('light');
 }
 
-// Light mode
-function lightMode() {
-    nav.style.backgroundColor = 'rgb(250, 250, 250, 50%)';
-    toggleIcon.children[0].textContent = 'Light Mode';
-    sunIcon.style.display = 'inline';
-    moonIcon.style.display = 'none';
-    imageMode('light');
-}
+
 // Switch theme dynamically
 function switchTheme(event){
     if (event.target.checked) {
         document.documentElement.setAttribute('data-theme', 'dark');
         localStorage.setItem('theme', 'dark');
-        darkMode();
+        toggleDarkLightMode(true);
     } else {
         document.documentElement.setAttribute('data-theme', 'light');
         localStorage.setItem('theme', 'light');
-        lightMode();
+        toggleDarkLightMode(false);
     }
 }
 
